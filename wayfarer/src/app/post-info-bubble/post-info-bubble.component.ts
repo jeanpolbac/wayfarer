@@ -1,4 +1,5 @@
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 import { Component} from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 
@@ -23,7 +24,7 @@ export class PostInfoBubbleComponent {
       if (evt instanceof NavigationEnd) {
         if(evt.url.length> 6){
 
-          this.http.get(`https://newsdata.io/api/1/news?apikey=pub_31144c11ee91a6edd0ba96fafd5ff6ed7b7b4&q=${evt.url.slice(6)}`)
+          this.http.get(`https://newsdata.io/api/1/news?apikey=${environment.newsApiKey}&q=${evt.url.slice(6)}`)
           .subscribe(res => {
               (res as any).results.forEach((post: any) => {
                 if(this.posts.length < 2){

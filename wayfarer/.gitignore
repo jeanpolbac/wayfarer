@@ -23,7 +23,6 @@ yarn-error.log
 # Visual Studio Code
 .vscode/*
 
-
 # Miscellaneous
 /.angular/cache
 .sass-cache/
@@ -36,3 +35,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local environment file with api keys
+/src/environments/environment.ts
